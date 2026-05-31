@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+client/dist/
+client/build/
+
+# Environment files (jangan di-commit, berisi password)
+.env
+server/.env
+client/.env
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.json.bak
+sencha-backup-*.json
+coba.sql
+
+# Editor
+.vscode/
+.idea/

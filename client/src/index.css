@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sencha-cream: #FDFBF0;
+    --sencha-sage: #9CAF88;
+    --sencha-sage-dark: #7A9168;
+  }
+  html { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  body { background-color: var(--sencha-cream); color: #1a1a1a; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+}
+
+@layer components {
+  .btn-sencha { @apply bg-[#9CAF88] text-white font-bold rounded-xl transition-colors hover:bg-[#7A9168]; }
+
+  .status-pill { @apply text-[0.7rem] font-bold px-3 py-1 rounded-full; }
+  .status-belum_dinilai { @apply bg-[#f1f5f0] text-[#4a5544] border border-[#c5d4bc]; }
+  .status-pertimbangkan { @apply bg-[#fef9e7] text-[#92680a] border border-[#e8d48b]; }
+  .status-diterima { @apply bg-[#e8f5e3] text-[#2d6a3e] border border-[#9caf88]; }
+  .status-tidak_cocok { @apply bg-[#fce8e8] text-[#9b1c1c] border border-[#e8a8a8]; }
+
+  .photo-slot {
+    aspect-ratio: 3/4;
+    @apply border-2 border-dashed border-[#9CAF88]/65 rounded-2xl cursor-pointer transition-all overflow-hidden;
+  }
+  .photo-slot:hover { @apply border-[#7A9168] scale-[1.01]; }
+
+  .cv-slot { @apply border-2 border-dashed border-[#9CAF88]/55 rounded-2xl p-3 cursor-pointer transition-all hover:border-[#7A9168] hover:bg-[#f5f8f2]; }
+  .cv-slot.has-file { @apply border-solid bg-white; }
+
+  .doc-photo-slot {
+    aspect-ratio: 4/3;
+    @apply border-2 border-dashed border-[#9CAF88]/65 rounded-2xl cursor-pointer flex flex-col items-center justify-center bg-[#faf9f5] transition-all hover:border-[#7A9168];
+  }
+
+  .chat-bubble { @apply max-w-[88%] px-3 py-2 rounded-2xl text-[0.8125rem] leading-snug; }
+  .chat-bubble.hrd { @apply bg-[#e8ebe0] text-[#1a1a1a] rounded-bl; }
+  .chat-bubble.pelamar { @apply bg-[#9CAF88] text-white ml-auto rounded-br; }
+
+  .premium-nav-shell {
+    position: relative; padding: 3px; border-radius: 1.35rem;
+    background: linear-gradient(120deg, #9CAF88, #c8d9b8, #7A9168, #b8cdb0, #9CAF88);
+    background-size: 280% 280%;
+    animation: gradient-flow 9s ease infinite;
+    box-shadow: 0 10px 32px rgba(122,145,104,0.22), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .premium-nav-inner {
+    display: flex; gap: 0.35rem; padding: 0.35rem; border-radius: 1.15rem;
+    background: rgba(253,251,240,0.94); backdrop-filter: blur(12px);
+  }
+  .nav-tab-premium {
+    @apply flex-1 border-none bg-transparent text-[#5c5c5c] font-bold rounded-[0.95rem] transition-all py-2.5 px-1 text-xs sm:text-sm;
+  }
+  .nav-tab-premium:hover { @apply text-[#7A9168] bg-[#9CAF88]/10; }
+  .nav-tab-premium.active {
+    @apply text-white;
+    background: linear-gradient(135deg, #9CAF88 0%, #7A9168 55%, #8fa87c 100%);
+    box-shadow: 0 4px 16px rgba(122,145,104,0.4);
+    transform: translateY(-1px);
+  }
+
+  .pelamar-card { @apply flex flex-col border-b border-slate-200/90 cursor-pointer transition-colors hover:bg-blue-50/65; }
+  .row-status-belum_dinilai { border-left: 4px solid #94a3b8; }
+  .row-status-pertimbangkan { border-left: 4px solid #f59e0b; }
+  .row-status-diterima { border-left: 4px solid #10b981; }
+  .row-status-tidak_cocok { border-left: 4px solid #ef4444; }
+}
+
+@keyframes gradient-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}

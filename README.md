@@ -1,62 +1,97 @@
-# Sencha Recruitment (PHP + PostgreSQL LAN)
+# Sencha HRD — React + Express + MySQL
 
-Aplikasi rekrutmen Sencha — migrasi dari Firebase Firestore ke **PHP 8 + PostgreSQL**, pola deploy sama seperti **Keuangan** (PM2 + `START.bat`, offline/LAN).
+Sistem rekrutmen HRD Sencha House. Dibangun dengan React (frontend) dan Express.js (backend), database MySQL.
+
+## Struktur Project
+
+```
+hrdsencha/
+├── client/          ← React + Vite + Tailwind CSS
+└── server/          ← Express.js + MySQL
+```
 
 ## Persiapan
 
-1. PostgreSQL terpasang, ekstensi PHP **pdo_pgsql** aktif.
-2. Salin `.env.example` → `.env`, isi `DB_PASS` (dan `DB_HOST` jika DB di PC lain).
-3. Buat database & skema:
-   ```bat
-   npm install
-   npm run db:schema
-   ```
-4. Generate `public/app.html` dari **HRD SENCHA perfect.html** (Firebase):
-   ```bat
-   npm run migrate:html
-   ```
-   Sumber: `source/HRD-SENCHA-perfect.html` (salin dari Downloads jika perlu).
-5. (Opsional) Impor backup Firestore JSON:
-   ```bat
-   php scripts/import-firebase-json.php "..\Sencha html\data\export-firestore.json"
-   ```
-   Atau gunakan menu **Import backup** di dashboard HRD setelah server jalan.
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/Adityamewmew/hrd_sencha.git
+cd hrd_sencha
+
+# Install server dependencies
+cd server && npm install
+
+# Install client dependencies
+cd ../client && npm install
+```
+
+### 2. Konfigurasi Database
+
+```bash
+# Salin .env.example ke .env
+cp server/.env.example server/.env
+```
+
+Edit `server/.env`:
+```env
+PORT=3001
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=hrd_coba
+DB_USER=root
+DB_PASS=password_mysql_kamu
+```
+
+### 3. Migrasi Database
+
+```bash
+cd server
+npm run migrate
+```
+
+### 4. Import Data Backup (opsional)
+
+```bash
+cd server
+node scripts/import-backup.js ../path/ke/backup.json
+```
 
 ## Menjalankan
 
-```bat
-START.bat
+**Terminal 1 — Server (port 3001):**
+```bash
+cd server
+npm run dev
 ```
 
-Buka: **http://127.0.0.1:2022/public/app.html**
-
-- Portal pelamar: default (tanpa login)
-- Login pelamar: tombol **Login** (nama + WhatsApp)
-- Login HRD: klik teks **SENCHA** di header → `admin` / `admin123*`
-
-## Tes koneksi DB
-
-```bat
-php scripts\cek-koneksi.php
+**Terminal 2 — Client (port 5173):**
+```bash
+cd client
+npm run dev
 ```
 
-Harus menampilkan `TERHUBUNG OK`.
+Buka: **http://localhost:5173**
 
-## Arsitektur
+## Login
 
-| Lapisan | File |
-|---------|------|
-| UI | `public/app.html` (dari `Sencha_Recruitment.html`) |
-| Shim Firestore | `public/assets/js/sencha-local-db.js` |
-| API | `api/index.php` → PostgreSQL `fs_documents` |
-| Skema | `schema.pgsql.sql` |
+| Role | Username | Password |
+|------|----------|----------|
+| HRD | `admin` | `admin123*` |
+| Pelamar | nama lengkap | nomor WhatsApp |
 
-Tidak ada dependency Firebase CDN di versi LAN ini.
+HRD Dashboard: **http://localhost:5173/hrd**
 
-## Port
+## API Endpoints
 
-Port standar **2022** (urutan LAN, lihat `Prompt & AI Information\PORT-REGISTRY-LAN.md`). Override di `.env` (`SENCHA_RECRUITMENT_PORT`) dan `ecosystem.config.cjs` jika bentrok.
-
-## Rollback
-
-Simpan salinan `Sencha html\Sencha_Recruitment.html` (masih Firebase). Folder ini independen; hapus folder `Sencha Recruitment` jika ingin kembali ke Firebase saja.
+| Method | Path | Deskripsi |
+|--------|------|-----------|
+| GET | `/api/v1/health` | Status server |
+| POST | `/api/v1/auth/hrd` | Login HRD |
+| POST | `/api/v1/auth/pelamar` | Login pelamar |
+| POST | `/api/v1/auth/anon` | Sesi anonim |
+| GET/POST | `/api/v1/applicants` | Data pelamar |
+| GET/POST | `/api/v1/messages/:id` | Chat |
+| GET/POST | `/api/v1/invitations` | Undangan wawancara |
+| GET/POST | `/api/v1/vacancies` | Lowongan |
+| GET/POST | `/api/v1/blog` | Artikel informasi |
+| GET/POST | `/api/v1/broadcasts` | Broadcast/galeri |
